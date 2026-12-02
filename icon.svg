@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6"/>
+      <stop offset="100%" style="stop-color:#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ярко-синий скругленный квадрат, прозрачный фон вокруг -->
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+
+  <!-- большой доллар -->
+  <text x="64" y="85" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="72" font-weight="bold" fill="#FFFFFF">$</text>
+
+  <!-- BYN внизу, белым -->
+  <text x="64" y="108" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">BYN</text>
+</svg>

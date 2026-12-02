@@ -1,0 +1,19 @@
+.av-by-usd-converter {
+  display: inline-block;
+  margin-inline-start: 0.35em;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.av-by-usd { color: #2e7d32; }
+.av-by-eur { color: #1565c0; }
+
+[data-color-scheme="dark"] .av-by-usd { color: #81c784; }
+[data-color-scheme="dark"] .av-by-eur { color: #90caf9; }
+
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme="auto"] .av-by-usd { color: #81c784; }
+  [data-color-scheme="auto"] .av-by-eur { color: #90caf9; }
+}
