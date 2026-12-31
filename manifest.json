@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "minimum_chrome_version": "105",
   "name": "Av.by Currency Converter",
-  "version": "1.4.0",
-  "description": "Пересчитывает стоимость автомобиля в USD/EUR на av.by",
+  "version": "1.5.0",
+  "description": "Пересчитывает основную цену объявлений на av.by в USD и EUR: транспорт, запчасти, автотовары, шины и диски.",
   "permissions": [
     "activeTab",
     "storage"
@@ -20,7 +20,19 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://cars.av.by/*"],
+      "matches": [
+        "https://cars.av.by/*",
+        "https://salon.av.by/*",
+        "https://moto.av.by/*",
+        "https://boat.av.by/*",
+        "https://truck.av.by/*",
+        "https://bus.av.by/*",
+        "https://trailer.av.by/*",
+        "https://spec.av.by/*",
+        "https://agro.av.by/*",
+        "https://parts.av.by/*",
+        "https://koleso.av.by/*"
+      ],
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
