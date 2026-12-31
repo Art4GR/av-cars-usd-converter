@@ -1,10 +1,15 @@
 (function () {
   "use strict";
 
-  const mainPriceSelector = ".listing-top__price-primary, .listing-item__price-primary, .card__price-primary";
+  const selectors = [".listing-top__price-primary", ".listing-item__price-primary", ".card__price-primary"];
+  if (location.hostname === "salon.av.by") {
+    selectors.push(".salon-listing-top__prices", ".salon-listing-items__item-price-byn",
+      ".salon-card__price-primary", ".related__link .related__price");
+  }
+  const mainPriceSelector = selectors.join(", ");
   const badgeClass = "av-by-usd-converter";
   const amount = "(\\d[\\d\\s]*(?:[,.]\\d+)?)\\s*(?:руб\\.?|BYN|Br|б\\.?|Ƃ)";
-  const mainPricePattern = new RegExp(`^${amount}$`, "iu");
+  const mainPricePattern = new RegExp(`^(от\\s+)?${amount}$`, "iu");
   const formatPrice = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const badges = new Map();
   let rates = null;
@@ -20,7 +25,7 @@
     for (const element of document.querySelectorAll(mainPriceSelector)) {
       const match = element.textContent.trim().match(mainPricePattern);
       if (!match) continue;
-      const price = Number(match[1].replace(/\s/g, "").replace(",", "."));
+      const price = Number(match[2].replace(/\s/g, "").replace(",", "."));
       if (price <= 0 || !Number.isFinite(price)) continue;
 
       prices.add(element);
@@ -32,8 +37,9 @@
         badges.set(element, badge);
       }
 
-      const usd = `$${formatPrice.format(price / rates.usd)}`;
-      const eur = `€${formatPrice.format(price / rates.eur)}`;
+      const prefix = match[1] ? "от " : "";
+      const usd = `${prefix}$${formatPrice.format(price / rates.usd)}`;
+      const eur = `${prefix}€${formatPrice.format(price / rates.eur)}`;
       if (badge.firstElementChild.textContent !== usd) badge.firstElementChild.textContent = usd;
       if (badge.lastElementChild.textContent !== eur) badge.lastElementChild.textContent = eur;
       if (element.nextElementSibling !== badge) element.after(badge);
