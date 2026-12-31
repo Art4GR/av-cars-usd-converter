@@ -1,12 +1,13 @@
 const statusLine = document.getElementById("status");
 const rateLine = document.getElementById("rates");
 const formatRate = new Intl.NumberFormat("ru-BY", { maximumFractionDigits: 4 });
+const listingSites = chrome.runtime.getManifest().content_scripts[0].matches.map(pattern => pattern.slice(0, -1));
 
 async function update() {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.url?.startsWith("https://cars.av.by/")) {
-      statusLine.textContent = "Отображает цены в валюте для cars.av.by.";
+    if (!listingSites.some(site => tab?.url?.startsWith(site))) {
+      statusLine.textContent = "Откройте раздел с объявлениями на av.by.";
       return;
     }
 
